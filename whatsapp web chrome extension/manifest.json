@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Web Data Extractor",
+  "version": "1.0.0",
+  "description": "Extract contacts, groups, and chat messages from WhatsApp Web in multiple formats (CSV, JSON, vCard)",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content.js", "content_privacy.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "css/*.css",
+        "images/*.png",
+        "popup.css"
+      ],
+      "matches": ["https://web.whatsapp.com/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Extract WhatsApp Chats"
+  },
+  "icons": {
+    "48": "ok.png",
+    "128": "ok.png"
+  }
+}

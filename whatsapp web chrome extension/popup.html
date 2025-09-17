@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Data Extractor</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with gradient background -->
+        <div class="header-section">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.516" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>WhatsApp Extractor</h1>
+                    <p>Professional Data Export Tool</p>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Main content -->
+        <div class="content-section">
+            <!-- Extraction Type Cards -->
+            <div class="section-title">
+                <h3>Choose Data Type</h3>
+            </div>
+            <div class="card-grid">
+                <div class="extraction-card" data-type="chats">
+                    <div class="card-icon contacts-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h4>Contacts from Chats</h4>
+                        <p>Extract contacts from chat conversations</p>
+                    </div>
+                </div>
+
+                <div class="extraction-card" data-type="labels">
+                    <div class="card-icon groups-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h4>Contacts from Labels</h4>
+                        <p>Extract contacts from labeled chats</p>
+                    </div>
+                </div>
+
+                <div class="extraction-card" data-type="groups">
+                    <div class="card-icon messages-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h4>Contacts from Groups</h4>
+                        <p>Extract contacts from group members</p>
+                    </div>
+                </div>
+
+                <div class="extraction-card" data-type="contacts">
+                    <div class="card-icon contacts-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h4>Saved/Unsaved Contacts</h4>
+                        <p>Extract saved or unsaved contacts</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Format Selection -->
+            <div class="section-title">
+                <h3>Export Format</h3>
+            </div>
+            <div class="format-buttons">
+                <button class="format-btn active" data-format="json">
+                    <span class="format-icon">{ }</span>
+                    <span>JSON</span>
+                </button>
+                <button class="format-btn" data-format="csv">
+                    <span class="format-icon">📊</span>
+                    <span>CSV</span>
+                </button>
+                <button class="format-btn" data-format="vcard">
+                    <span class="format-icon">📇</span>
+                    <span>vCard</span>
+                </button>
+            </div>
+
+            <!-- Filter Options (Hidden by default) -->
+            <div class="filter-section" id="contactFilterDiv" style="display: none;">
+                <div class="section-title">
+                    <h3>Filter Options</h3>
+                </div>
+                <!-- <div class="filter-chips">
+                    <button class="filter-chip active" data-filter="all">All Contacts</button>
+                    <button class="filter-chip" data-filter="saved">Saved Only</button>
+                    <button class="filter-chip" data-filter="unsaved">Unsaved Only</button>
+                </div> -->
+            </div>
+
+            <!-- Message Limit (Hidden by default) -->
+            <div class="limit-section" id="messageLimitDiv" style="display: none;">
+                <div class="section-title">
+                    <h3>Message Limit</h3>
+                </div>
+                <div class="slider-container">
+                    <input type="range" id="messageLimit" min="100" max="10000" value="1000" step="100" class="slider">
+                    <div class="slider-value">
+                        <span id="limitValue">1000</span> messages
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extract Button -->
+            <div class="action-section">
+                <button id="extractBtn" class="extract-button">
+                    <div class="button-content">
+                        <svg class="button-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7,10 12,15 17,10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span class="button-text">Extract Data</span>
+                    </div>
+                    <div class="loading-spinner" style="display: none;">
+                        <div class="spinner"></div>
+                        <span>Extracting...</span>
+                    </div>
+                </button>
+
+                <!-- Privacy Button -->
+                <button id="privacyBtn" class="privacy-button">
+                    <svg class="privacy-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span class="privacy-text">Privacy</span>
+                </button>
+            </div>
+
+            <!-- Status -->
+            <div id="status" class="status-message"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-section">
+            <div class="connection-status">
+                <div class="status-indicator"></div>
+                <span>Ensure you're on web.whatsapp.com</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden inputs for compatibility -->
+    <select id="extractionType" style="display: none;">
+        <option value="chats">Contacts from Chats</option>
+        <option value="labels">Contacts from Labels</option>
+        <option value="groups">Contacts from Groups</option>
+        <option value="contacts">Saved/Unsaved Contacts</option>
+    </select>
+    <select id="exportFormat" style="display: none;">
+        <option value="json">JSON</option>
+        <option value="csv">CSV</option>
+        <option value="vcard">vCard (.vcf)</option>
+    </select>
+    <select id="contactFilter" style="display: none;">
+        <option value="all">All Contacts</option>
+        <option value="saved">Saved Contacts Only</option>
+        <option value="unsaved">Unsaved Numbers Only</option>
+    </select>
+
+    <script src="popup.js"></script>
+</body>
+</html>
